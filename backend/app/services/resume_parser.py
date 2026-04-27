@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Optional
+
 import re
 from io import BytesIO
 
@@ -50,7 +52,7 @@ def infer_resume_skills(text: str) -> list[str]:
     return sorted(set(found))
 
 
-def infer_years_experience(text: str) -> float | None:
+def infer_years_experience(text: str) -> Optional[float]:
     if not text:
         return None
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Optional
+
 from io import BytesIO
 
 from pypdf import PdfReader
@@ -21,7 +23,7 @@ def extract_text_from_pdf_bytes(raw_bytes: bytes) -> str:
     return "\n\n".join(pages_text).strip()
 
 
-def suggest_title_from_jd(text: str) -> str | None:
+def suggest_title_from_jd(text: str) -> Optional[str]:
     """Best-effort role title guess from JD text."""
     if not text:
         return None

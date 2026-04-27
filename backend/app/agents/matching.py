@@ -1,4 +1,4 @@
-from typing import List, Tuple
+from typing import List, Tuple, Optional
 
 import math
 
@@ -51,10 +51,10 @@ class MatchingAndRankingAgent:
 
                 # Find best direct skill and best adjacent skill.
                 best_direct_score = 0.0
-                best_direct_name: str | None = None
+                best_direct_name: Optional[str] = None
                 best_adj_score = 0.0
-                best_adj_desc: str | None = None
-                best_adj_distance: int | None = None
+                best_adj_desc: Optional[str] = None
+                best_adj_distance: Optional[int] = None
 
                 for node in graph.skills:
                     s_name = node.name.lower()

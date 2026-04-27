@@ -1,21 +1,17 @@
-from typing import List
+from typing import List, Optional
 
 from app.models import JobDescription, CandidateProfile, SkillGraph, MatchScore, AuditLogEntry
 
 
 class RecruiterCopilotAgent:
-    """Natural language-ish interface surfacing insights.
-
-    We don't call an LLM here to keep the system dependency-free;
-    instead we generate structured explanations that read cleanly.
-    """
+   
 
     def summarize_candidate(
         self,
         candidate: CandidateProfile,
         graph: SkillGraph,
-        match: MatchScore | None,
-        audit: AuditLogEntry | None,
+        match: Optional[MatchScore],
+        audit: Optional[AuditLogEntry],
     ) -> str:
         lines: List[str] = []
         lines.append(f"Candidate: {candidate.name} ({candidate.id})")

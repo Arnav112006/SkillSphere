@@ -1,4 +1,4 @@
-from typing import List, Dict
+from typing import List, Dict, Optional
 from datetime import datetime, timedelta
 
 from pydantic import BaseModel
@@ -13,7 +13,7 @@ class TalentSignals(BaseModel):
     problem_solving_summary: str
     resume_text: str = ""
     resume_skills: List[str] = []
-    years_experience: float | None = None
+    years_experience: Optional[float] = None
     language_profile: Dict[str, int] = {}
     total_repos: int = 0
     total_stars: int = 0
@@ -28,7 +28,7 @@ class TalentScoutAgent:
         language_profile: Dict[str, int] = {}
         resume_text = ""
         resume_skills: List[str] = []
-        years_experience: float | None = None
+        years_experience: Optional[float] = None
 
         total_repos = 0
         total_stars = 0

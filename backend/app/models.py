@@ -73,13 +73,13 @@ class MatchScore(BaseModel):
     candidate_id: str
     score: float
     explanation: str
-    time_to_productivity_pomodoros: float | None = None
-    time_to_productivity_hours: float | None = None
-    time_to_productivity_sprints: float | None = None
-    time_to_productivity_explanation: str | None = None
+    time_to_productivity_pomodoros: Optional[float] = None
+    time_to_productivity_hours: Optional[float] = None
+    time_to_productivity_sprints: Optional[float] = None
+    time_to_productivity_explanation: Optional[str] = None
     direct_matches: List[str] = []
     adjacent_support: List[str] = []
-    xai: XAIExplanation | None = None
+    xai: Optional[XAIExplanation] = None
 
 
 class BiasFlag(BaseModel):

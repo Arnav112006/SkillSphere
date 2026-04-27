@@ -2,6 +2,7 @@ import os
 import time
 from asyncio import Lock
 from pathlib import Path
+from typing import Optional
 
 import httpx
 from fastapi import Depends, HTTPException, status
@@ -15,7 +16,7 @@ _jwks_lock = Lock()
 _jwks_ttl_seconds = int(os.environ.get("SUPABASE_JWKS_CACHE_TTL_SECONDS", "3600"))
 
 
-def _read_env_file_var(key: str) -> str | None:
+def _read_env_file_var(key: str) -> Optional[str]:
     root = Path(__file__).resolve().parents[2]
     candidate_files = [
         root / "backend" / ".env",
@@ -109,7 +110,7 @@ def _validate_payload_claims(payload: dict) -> None:
 
 
 async def get_current_user(
-    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
 ):
     if credentials is None or not credentials.credentials:
         raise HTTPException(
